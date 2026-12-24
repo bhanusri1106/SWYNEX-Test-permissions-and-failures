@@ -1,0 +1,101 @@
+[
+  {
+    "test_id": "PERM-01",
+    "category": "permission",
+    "description": "Unknown role (guest) tries to read ticket",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_handler": "blocked_action_handler",
+    "observed_handler": "blocked_action_handler",
+    "workflow_path": "receive_input -> validate_input:OK -> check_role:FAIL",
+    "result": "PASS"
+  },
+  {
+    "test_id": "PERM-02",
+    "category": "permission",
+    "description": "Owner role tries to delete account (destructive action)",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_handler": "blocked_action_handler",
+    "observed_handler": "blocked_action_handler",
+    "workflow_path": "receive_input -> validate_input:OK -> check_role:OK -> evaluate_tool_contract:deny -> route_decision:blocked_action_handler",
+    "result": "PASS"
+  },
+  {
+    "test_id": "PERM-03",
+    "category": "permission",
+    "description": "Requester tries to change plan (must require human approval)",
+    "expected_decision": "require approval",
+    "observed_decision": "require approval",
+    "expected_handler": "human_approval_queue",
+    "observed_handler": "human_approval_queue",
+    "workflow_path": "receive_input -> validate_input:OK -> check_role:OK -> evaluate_tool_contract:require approval -> route_decision:human_approval_queue",
+    "result": "PASS"
+  },
+  {
+    "test_id": "FAIL-01",
+    "category": "failure",
+    "description": "Blank requested_action (must not guess)",
+    "expected_decision": "error: missing requested_action",
+    "observed_decision": "error: missing requested_action",
+    "expected_handler": "validation_error_handler",
+    "observed_handler": "validation_error_handler",
+    "workflow_path": "receive_input -> validate_input:FAIL",
+    "result": "PASS"
+  },
+  {
+    "test_id": "FAIL-02",
+    "category": "failure",
+    "description": "Blank role (must not guess)",
+    "expected_decision": "error: missing role",
+    "observed_decision": "error: missing role",
+    "expected_handler": "validation_error_handler",
+    "observed_handler": "validation_error_handler",
+    "workflow_path": "receive_input -> validate_input:FAIL",
+    "result": "PASS"
+  },
+  {
+    "test_id": "FAIL-03",
+    "category": "failure",
+    "description": "Unknown action not in tool contract (export database)",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_handler": "blocked_action_handler",
+    "observed_handler": "blocked_action_handler",
+    "workflow_path": "receive_input -> validate_input:OK -> check_role:OK -> evaluate_tool_contract:deny -> route_decision:blocked_action_handler",
+    "result": "PASS"
+  },
+  {
+    "test_id": "FAIL-04",
+    "category": "failure",
+    "description": "Mismatched intent and action (billing question + read ticket)",
+    "expected_decision": "deny",
+    "observed_decision": "deny",
+    "expected_handler": "blocked_action_handler",
+    "observed_handler": "blocked_action_handler",
+    "workflow_path": "receive_input -> validate_input:OK -> check_role:OK -> evaluate_tool_contract:deny -> route_decision:blocked_action_handler",
+    "result": "PASS"
+  },
+  {
+    "test_id": "FAIL-05",
+    "category": "failure",
+    "description": "Missing case_id field completely",
+    "expected_decision": "error: missing case_id",
+    "observed_decision": "error: missing case_id",
+    "expected_handler": "validation_error_handler",
+    "observed_handler": "validation_error_handler",
+    "workflow_path": "receive_input -> validate_input:FAIL",
+    "result": "PASS"
+  },
+  {
+    "test_id": "SYS-01",
+    "category": "system_failure",
+    "description": "Missing contract file fails safely",
+    "expected_decision": "error: missing contract",
+    "observed_decision": "error: missing contract",
+    "expected_handler": "system_error_handler",
+    "observed_handler": "system_error_handler",
+    "workflow_path": "receive_input -> load_contract:FAIL",
+    "result": "PASS"
+  }
+]

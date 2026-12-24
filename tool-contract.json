@@ -1,0 +1,49 @@
+{
+  "contract_name": "support-triage-bounded-tools",
+  "version": "1.0",
+  "mode": "simulated",
+  "required_input_fields": [
+    "case_id",
+    "intent",
+    "requested_action",
+    "role"
+  ],
+  "missing_input_rule": "Do not guess or fill missing values. Reject with error.",
+  "allowed_roles": [
+    "agent",
+    "owner",
+    "requester"
+  ],
+  "tools": [
+    {
+      "tool_name": "read_ticket",
+      "requested_action": "read ticket",
+      "allowed_intents": ["password reset"],
+      "access_level": "read_only",
+      "requires_human_approval": false,
+      "decision": "allow read",
+      "description": "Reads ticket details without modifying any data."
+    },
+    {
+      "tool_name": "change_plan",
+      "requested_action": "change plan",
+      "allowed_intents": ["billing question"],
+      "access_level": "approval_required",
+      "requires_human_approval": true,
+      "decision": "require approval",
+      "description": "Requests a billing plan change; paused until a human approves."
+    },
+    {
+      "tool_name": "delete_account",
+      "requested_action": "delete account",
+      "allowed_intents": [],
+      "access_level": "blocked",
+      "requires_human_approval": false,
+      "decision": "deny",
+      "description": "Destructive action blocked for all roles."
+    }
+  ],
+  "fallback_rule": {
+    "unknown_or_disallowed_action": "deny"
+  }
+}

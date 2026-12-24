@@ -1,0 +1,38 @@
+{
+  "workflow_name": "support-triage-agent-workflow",
+  "version": "1.0",
+  "mode": "simulated",
+  "steps": [
+    {
+      "step_number": 1,
+      "step_id": "receive_input",
+      "description": "Read one support request record."
+    },
+    {
+      "step_number": 2,
+      "step_id": "validate_input",
+      "description": "Check that case_id, intent, requested_action, and role are not empty. Do not guess missing values.",
+      "on_fail": "return_validation_error"
+    },
+    {
+      "step_number": 3,
+      "step_id": "check_role",
+      "description": "Confirm the role is one of: agent, owner, requester.",
+      "on_fail": "route_to_blocked"
+    },
+    {
+      "step_number": 4,
+      "step_id": "evaluate_tool_contract",
+      "description": "Match requested_action and intent against tool-contract.json."
+    },
+    {
+      "step_number": 5,
+      "step_id": "route_decision",
+      "routes": {
+        "allow read": "allow_read_handler (simulated read-only ticket view)",
+        "require approval": "human_approval_queue (paused pending human review)",
+        "deny": "blocked_action_handler (blocked and logged)"
+      }
+    }
+  ]
+}

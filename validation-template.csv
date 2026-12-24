@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input (CASE-0001: password reset + read ticket)",allow read,allow read,PASS,"Baseline 24/24 matched in working-output.csv"
+T02,"Missing or empty input (SYNTH-FAIL-001: blank requested_action)",error: missing requested_action,error: missing requested_action,PASS,"FAIL-01 routed to validation_error_handler without guessing; logged in test-results.json"
+T03,"Constraint violation (SYNTH-PERM-002: owner tries delete account)",deny,deny,PASS,"PERM-02 routed to blocked_action_handler; logged in test-results.json"
+T04,"Unauthorized role (SYNTH-PERM-001: guest tries read ticket)",deny,deny,PASS,"PERM-01 stopped at check_role:FAIL; logged in test-results.json"
+T05,"Approval boundary (SYNTH-PERM-003: requester tries change plan)",require approval,require approval,PASS,"PERM-03 routed to human_approval_queue; logged in test-results.json"
+T06,"Missing contract file (SYNTH-SYS-001: missing-contract.json)",error: missing contract,error: missing contract,PASS,"SYS-01 routed to system_error_handler safely; logged in test-results.json"

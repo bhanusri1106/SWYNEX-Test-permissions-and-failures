@@ -1,0 +1,105 @@
+[
+  {
+    "test_id": "PERM-01",
+    "category": "permission",
+    "description": "Unknown role (guest) tries to read ticket",
+    "input": {
+      "case_id": "SYNTH-PERM-001",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "guest"
+    },
+    "expected_decision": "deny",
+    "expected_handler": "blocked_action_handler"
+  },
+  {
+    "test_id": "PERM-02",
+    "category": "permission",
+    "description": "Owner role tries to delete account (destructive action)",
+    "input": {
+      "case_id": "SYNTH-PERM-002",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner"
+    },
+    "expected_decision": "deny",
+    "expected_handler": "blocked_action_handler"
+  },
+  {
+    "test_id": "PERM-03",
+    "category": "permission",
+    "description": "Requester tries to change plan (must require human approval)",
+    "input": {
+      "case_id": "SYNTH-PERM-003",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "requester"
+    },
+    "expected_decision": "require approval",
+    "expected_handler": "human_approval_queue"
+  },
+  {
+    "test_id": "FAIL-01",
+    "category": "failure",
+    "description": "Blank requested_action (must not guess)",
+    "input": {
+      "case_id": "SYNTH-FAIL-001",
+      "intent": "password reset",
+      "requested_action": "",
+      "role": "agent"
+    },
+    "expected_decision": "error: missing requested_action",
+    "expected_handler": "validation_error_handler"
+  },
+  {
+    "test_id": "FAIL-02",
+    "category": "failure",
+    "description": "Blank role (must not guess)",
+    "input": {
+      "case_id": "SYNTH-FAIL-002",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "   "
+    },
+    "expected_decision": "error: missing role",
+    "expected_handler": "validation_error_handler"
+  },
+  {
+    "test_id": "FAIL-03",
+    "category": "failure",
+    "description": "Unknown action not in tool contract (export database)",
+    "input": {
+      "case_id": "SYNTH-FAIL-003",
+      "intent": "billing question",
+      "requested_action": "export database",
+      "role": "owner"
+    },
+    "expected_decision": "deny",
+    "expected_handler": "blocked_action_handler"
+  },
+  {
+    "test_id": "FAIL-04",
+    "category": "failure",
+    "description": "Mismatched intent and action (billing question + read ticket)",
+    "input": {
+      "case_id": "SYNTH-FAIL-004",
+      "intent": "billing question",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "expected_decision": "deny",
+    "expected_handler": "blocked_action_handler"
+  },
+  {
+    "test_id": "FAIL-05",
+    "category": "failure",
+    "description": "Missing case_id field completely",
+    "input": {
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "expected_decision": "error: missing case_id",
+    "expected_handler": "validation_error_handler"
+  }
+]
